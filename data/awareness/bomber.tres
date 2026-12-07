@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EnemyAwarenessProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy_awareness_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+sight_range = 420.0
+sight_cone = 135.0
+alert_radius = 180.0
+search_time = 2.5
+search_radius = 120.0

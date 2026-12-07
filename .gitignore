@@ -1,0 +1,24 @@
+
+
+# Local credentials and generated state
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pfx
+*.p12
+*.jks
+*.keystore
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini
+
+.godot/
+build/
+exports/
+*.exe
+*.pck
+*.zip
+*.log

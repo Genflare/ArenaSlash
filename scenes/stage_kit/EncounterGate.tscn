@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/stage_gate.gd" id="1"]
+
+[sub_resource type="RectangleShape2D" id="GateRectangle"]
+resource_local_to_scene = true
+size = Vector2(26, 740)
+
+[node name="EncounterGate" type="StaticBody2D"]
+texture_filter = 1
+collision_layer = 129
+collision_mask = 0
+script = ExtResource("1")
+
+[node name="Barrier" type="CollisionShape2D" parent="."]
+position = Vector2(0, -370)
+shape = SubResource("GateRectangle")

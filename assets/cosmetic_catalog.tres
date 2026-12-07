@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="CosmeticCatalog" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/cosmetic_catalog.gd" id="1_catalog"]
+[ext_resource type="Script" path="res://scripts/cosmetic_offer.gd" id="2_offer"]
+
+[sub_resource type="Resource" id="Resource_crimson"]
+script = ExtResource("2_offer")
+id = &"crimson_samurai"
+title = "Crimson Ronin"
+hero = "samurai"
+sheet_path = "res://assets/sprites/samurai_crimson.png"
+coin_price = 10
+
+[sub_resource type="Resource" id="Resource_moon"]
+script = ExtResource("2_offer")
+id = &"moon_onmyoji"
+title = "Moon Robes"
+hero = "onmyoji"
+sheet_path = "res://assets/sprites/onmyoji_moon.png"
+coin_price = 12
+
+[sub_resource type="Resource" id="Resource_samurai_future"]
+script = ExtResource("2_offer")
+id = &"golden_samurai_future"
+title = "Golden Ronin"
+hero = "samurai"
+tender = 1
+product_id = "arena.cosmetic.golden_ronin"
+
+[sub_resource type="Resource" id="Resource_onmyoji_future"]
+script = ExtResource("2_offer")
+id = &"solar_onmyoji_future"
+title = "Solar Robes"
+hero = "onmyoji"
+tender = 1
+product_id = "arena.cosmetic.solar_robes"
+
+[resource]
+script = ExtResource("1_catalog")
+offers = Array[ExtResource("2_offer")]([SubResource("Resource_crimson"), SubResource("Resource_moon"), SubResource("Resource_samurai_future"), SubResource("Resource_onmyoji_future")])

@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="TutorialLessonSet" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/tutorial_lesson_set.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/tutorial_lesson.gd" id="2"]
+
+[sub_resource type="Resource" id="Lesson_1"]
+script = ExtResource("2")
+title = "Move"
+instructions = "Use A / D or the left and right arrows to walk across the practice mat."
+check = 0
+amount = 90.0
+
+[sub_resource type="Resource" id="Lesson_2"]
+script = ExtResource("2")
+title = "Jump"
+instructions = "Press Space, W, or Up to jump."
+check = 1
+amount = 64.0
+
+[sub_resource type="Resource" id="Lesson_3"]
+script = ExtResource("2")
+title = "Sprint"
+instructions = "Hold Shift and a direction until you reach a sprint."
+check = 2
+amount = 0.24
+
+[sub_resource type="Resource" id="Lesson_4"]
+script = ExtResource("2")
+title = "Cast a spell"
+instructions = "Line up the aiming marker with the practice target and click left mouse. The blast lands at the marked distance."
+check = 5
+amount = 0.0
+target_offset = Vector2(285, -6)
+
+[sub_resource type="Resource" id="Lesson_5"]
+script = ExtResource("2")
+title = "Slow your fall"
+instructions = "Jump, then hold right mouse as you begin falling."
+check = 6
+amount = 0.15
+
+[sub_resource type="Resource" id="Lesson_6"]
+script = ExtResource("2")
+title = "Blink past danger"
+instructions = "Aim or hold a direction, then press E to blink."
+check = 7
+amount = 64.0
+
+[resource]
+script = ExtResource("1")
+hero = &"onmyoji"
+hero_name = "Onmyōji"
+lessons = Array[ExtResource("2")]([SubResource("Lesson_1"), SubResource("Lesson_2"), SubResource("Lesson_3"), SubResource("Lesson_4"), SubResource("Lesson_5"), SubResource("Lesson_6")])

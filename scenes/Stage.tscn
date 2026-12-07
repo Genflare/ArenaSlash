@@ -1,0 +1,695 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="Script" path="res://scripts/game.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/wave_manager.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/stage_scenery.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/stage_kit/EncounterGate.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/stage_kit/RooftopPlatform.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/stage_kit/SightScreen.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/stage_kit/RoofSign.tscn" id="kit_sign"]
+[ext_resource type="PackedScene" path="res://scenes/stage_kit/EnemySpawn.tscn" id="kit_spawn"]
+[ext_resource type="Texture2D" path="res://assets/stage_kit/outer_sun_214x214.png" id="outer_sun"]
+[ext_resource type="Texture2D" path="res://assets/stage_kit/overwatch_sun_256x256.png" id="overwatch_sun"]
+[ext_resource type="Texture2D" path="res://assets/stage_kit/outer_shrine_306x192.png" id="outer_shrine"]
+[ext_resource type="Texture2D" path="res://assets/stage_kit/overwatch_shrine_444x200.png" id="overwatch_shrine"]
+[ext_resource type="Texture2D" path="res://assets/stage_kit/east_shrine_380x214.png" id="east_shrine"]
+[ext_resource type="Texture2D" path="res://assets/stage_kit/night_watch_shrine_414x202.png" id="night_watch_shrine"]
+[ext_resource type="Texture2D" path="res://assets/stage_kit/relay_walk_west_92x356.png" id="relay_walk_west"]
+[ext_resource type="Texture2D" path="res://assets/stage_kit/relay_walk_east_92x322.png" id="relay_walk_east"]
+[ext_resource type="Texture2D" path="res://assets/stage_kit/bridge_relay_92x396.png" id="bridge_relay"]
+[ext_resource type="Texture2D" path="res://assets/stage_kit/east_relay_92x372.png" id="east_relay"]
+[ext_resource type="Texture2D" path="res://assets/stage_kit/night_watch_relay_92x392.png" id="night_watch_relay"]
+[ext_resource type="Texture2D" path="res://assets/stage_kit/roof_post_20x169.png" id="roof_post"]
+[ext_resource type="Texture2D" path="res://assets/stage_kit/roof_vent_68x86.png" id="roof_vent"]
+[ext_resource type="Texture2D" path="res://assets/stage_kit/route_arrow_38x12.png" id="route_arrow"]
+[ext_resource type="Texture2D" path="res://assets/stage_kit/bridge_support_270x94.png" id="bridge_support"]
+
+[sub_resource type="RectangleShape2D" id="FloorShape"]
+size = Vector2(5600, 180)
+
+[sub_resource type="RectangleShape2D" id="BoundaryShape"]
+size = Vector2(28, 850)
+
+[node name="Stage" type="Node2D"]
+script = ExtResource("1")
+scrolling = true
+camera_bounds = Rect2i(0, -110, 5600, 720)
+
+[node name="Scenery" type="Node2D" parent="."]
+z_index = -10
+script = ExtResource("3")
+
+[node name="Sky" type="Node2D" parent="Scenery"]
+z_index = -2
+
+[node name="Suns" type="Node2D" parent="Scenery"]
+z_index = -1
+
+[node name="OuterSun" type="Sprite2D" parent="Scenery/Suns"]
+texture_filter = 1
+position = Vector2(773, -47)
+texture = ExtResource("outer_sun")
+centered = false
+
+[node name="OverwatchSun" type="Sprite2D" parent="Scenery/Suns"]
+texture_filter = 1
+position = Vector2(2936, -74)
+texture = ExtResource("overwatch_sun")
+centered = false
+
+[node name="StageProps" type="Node2D" parent="."]
+texture_filter = 1
+z_index = -9
+
+[node name="Shrines" type="Node2D" parent="StageProps"]
+
+[node name="OuterShrine" type="Sprite2D" parent="StageProps/Shrines"]
+texture_filter = 1
+position = Vector2(599, 266)
+texture = ExtResource("outer_shrine")
+centered = false
+
+[node name="OverwatchShrine" type="Sprite2D" parent="StageProps/Shrines"]
+texture_filter = 1
+position = Vector2(2960, 253)
+texture = ExtResource("overwatch_shrine")
+centered = false
+
+[node name="EastShrine" type="Sprite2D" parent="StageProps/Shrines"]
+texture_filter = 1
+position = Vector2(4284, 243)
+texture = ExtResource("east_shrine")
+centered = false
+
+[node name="NightWatchShrine" type="Sprite2D" parent="StageProps/Shrines"]
+texture_filter = 1
+position = Vector2(5048, 255)
+texture = ExtResource("night_watch_shrine")
+centered = false
+
+[node name="Relays" type="Node2D" parent="StageProps"]
+
+[node name="RelayWalkWest" type="Sprite2D" parent="StageProps/Relays"]
+texture_filter = 1
+position = Vector2(1505, 104)
+texture = ExtResource("relay_walk_west")
+centered = false
+
+[node name="RelayWalkEast" type="Sprite2D" parent="StageProps/Relays"]
+texture_filter = 1
+position = Vector2(2071, 138)
+texture = ExtResource("relay_walk_east")
+centered = false
+
+[node name="BridgeRelay" type="Sprite2D" parent="StageProps/Relays"]
+texture_filter = 1
+position = Vector2(3626, 64)
+texture = ExtResource("bridge_relay")
+centered = false
+
+[node name="EastRelay" type="Sprite2D" parent="StageProps/Relays"]
+texture_filter = 1
+position = Vector2(4409, 88)
+texture = ExtResource("east_relay")
+centered = false
+
+[node name="NightWatchRelay" type="Sprite2D" parent="StageProps/Relays"]
+texture_filter = 1
+position = Vector2(5400, 68)
+texture = ExtResource("night_watch_relay")
+centered = false
+
+[node name="RoofDetails" type="Node2D" parent="StageProps"]
+
+[node name="RoofPost1" type="Sprite2D" parent="StageProps/RoofDetails"]
+texture_filter = 1
+position = Vector2(70, 291)
+texture = ExtResource("roof_post")
+centered = false
+
+[node name="RoofPost2" type="Sprite2D" parent="StageProps/RoofDetails"]
+texture_filter = 1
+position = Vector2(676, 291)
+texture = ExtResource("roof_post")
+centered = false
+
+[node name="RoofPost3" type="Sprite2D" parent="StageProps/RoofDetails"]
+texture_filter = 1
+position = Vector2(1054, 291)
+texture = ExtResource("roof_post")
+centered = false
+
+[node name="RoofPost4" type="Sprite2D" parent="StageProps/RoofDetails"]
+texture_filter = 1
+position = Vector2(1448, 291)
+texture = ExtResource("roof_post")
+centered = false
+
+[node name="RoofPost5" type="Sprite2D" parent="StageProps/RoofDetails"]
+texture_filter = 1
+position = Vector2(2026, 291)
+texture = ExtResource("roof_post")
+centered = false
+
+[node name="RoofPost6" type="Sprite2D" parent="StageProps/RoofDetails"]
+texture_filter = 1
+position = Vector2(2488, 291)
+texture = ExtResource("roof_post")
+centered = false
+
+[node name="RoofPost7" type="Sprite2D" parent="StageProps/RoofDetails"]
+texture_filter = 1
+position = Vector2(3560, 291)
+texture = ExtResource("roof_post")
+centered = false
+
+[node name="RoofPost8" type="Sprite2D" parent="StageProps/RoofDetails"]
+texture_filter = 1
+position = Vector2(3730, 291)
+texture = ExtResource("roof_post")
+centered = false
+
+[node name="RoofPost9" type="Sprite2D" parent="StageProps/RoofDetails"]
+texture_filter = 1
+position = Vector2(3988, 291)
+texture = ExtResource("roof_post")
+centered = false
+
+[node name="RoofPost10" type="Sprite2D" parent="StageProps/RoofDetails"]
+texture_filter = 1
+position = Vector2(4344, 291)
+texture = ExtResource("roof_post")
+centered = false
+
+[node name="RoofPost11" type="Sprite2D" parent="StageProps/RoofDetails"]
+texture_filter = 1
+position = Vector2(4904, 291)
+texture = ExtResource("roof_post")
+centered = false
+
+[node name="RoofPost12" type="Sprite2D" parent="StageProps/RoofDetails"]
+texture_filter = 1
+position = Vector2(5514, 291)
+texture = ExtResource("roof_post")
+centered = false
+
+[node name="Vent1" type="Sprite2D" parent="StageProps/RoofDetails"]
+texture_filter = 1
+position = Vector2(1172, 374)
+texture = ExtResource("roof_vent")
+centered = false
+
+[node name="Vent2" type="Sprite2D" parent="StageProps/RoofDetails"]
+texture_filter = 1
+position = Vector2(1800, 374)
+texture = ExtResource("roof_vent")
+centered = false
+
+[node name="Vent3" type="Sprite2D" parent="StageProps/RoofDetails"]
+texture_filter = 1
+position = Vector2(2235, 374)
+texture = ExtResource("roof_vent")
+centered = false
+
+[node name="Vent4" type="Sprite2D" parent="StageProps/RoofDetails"]
+texture_filter = 1
+position = Vector2(2686, 374)
+texture = ExtResource("roof_vent")
+centered = false
+
+[node name="Vent5" type="Sprite2D" parent="StageProps/RoofDetails"]
+texture_filter = 1
+position = Vector2(3192, 374)
+texture = ExtResource("roof_vent")
+centered = false
+
+[node name="Vent6" type="Sprite2D" parent="StageProps/RoofDetails"]
+texture_filter = 1
+position = Vector2(4088, 374)
+texture = ExtResource("roof_vent")
+centered = false
+
+[node name="Vent7" type="Sprite2D" parent="StageProps/RoofDetails"]
+texture_filter = 1
+position = Vector2(4681, 374)
+texture = ExtResource("roof_vent")
+centered = false
+
+[node name="Vent8" type="Sprite2D" parent="StageProps/RoofDetails"]
+texture_filter = 1
+position = Vector2(5015, 374)
+texture = ExtResource("roof_vent")
+centered = false
+
+[node name="Vent9" type="Sprite2D" parent="StageProps/RoofDetails"]
+texture_filter = 1
+position = Vector2(5275, 374)
+texture = ExtResource("roof_vent")
+centered = false
+
+[node name="EntryArrow1" type="Sprite2D" parent="StageProps/RoofDetails"]
+texture_filter = 1
+position = Vector2(273, 478)
+texture = ExtResource("route_arrow")
+centered = false
+
+[node name="EntryArrow2" type="Sprite2D" parent="StageProps/RoofDetails"]
+texture_filter = 1
+position = Vector2(1262, 478)
+texture = ExtResource("route_arrow")
+centered = false
+
+[node name="EntryArrow3" type="Sprite2D" parent="StageProps/RoofDetails"]
+texture_filter = 1
+position = Vector2(2349, 478)
+texture = ExtResource("route_arrow")
+centered = false
+
+[node name="Signs" type="Node2D" parent="StageProps"]
+
+[node name="OuterRoofSign" parent="StageProps/Signs" instance=ExtResource("kit_sign")]
+position = Vector2(95, 337)
+title = "OUTER ROOF"
+badge = "01"
+accent = Color(0.470588, 0.85098, 0.760784, 1)
+
+[node name="RelayWalkSign" parent="StageProps/Signs" instance=ExtResource("kit_sign")]
+position = Vector2(1359, 336)
+title = "RELAY WALK"
+badge = "02"
+accent = Color(0.929412, 0.666667, 0.407843, 1)
+
+[node name="OverwatchSign" parent="StageProps/Signs" instance=ExtResource("kit_sign")]
+position = Vector2(2440, 335)
+title = "OVERWATCH"
+badge = "03"
+accent = Color(0.972549, 0.545098, 0.478431, 1)
+
+[node name="WestRoofSign" parent="StageProps/Signs" instance=ExtResource("kit_sign")]
+position = Vector2(3330, 214)
+title = "WEST ROOF"
+badge = "W"
+accent = Color(0.972549, 0.545098, 0.478431, 1)
+
+[node name="EastRoofSign" parent="StageProps/Signs" instance=ExtResource("kit_sign")]
+position = Vector2(4054, 222)
+title = "EAST ROOF"
+badge = "E"
+accent = Color(0.470588, 0.85098, 0.760784, 1)
+
+[node name="NightWatchSign" parent="StageProps/Signs" instance=ExtResource("kit_sign")]
+position = Vector2(5130, 215)
+title = "NIGHT WATCH"
+badge = "HQ"
+accent = Color(0.395294, 0.714824, 0.639059, 1)
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(2800, 550)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("FloorShape")
+
+[node name="StartBoundary" type="StaticBody2D" parent="."]
+position = Vector2(-14, 35)
+collision_layer = 129
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StartBoundary"]
+shape = SubResource("BoundaryShape")
+
+[node name="EndBoundary" type="StaticBody2D" parent="."]
+position = Vector2(5614, 35)
+collision_layer = 129
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EndBoundary"]
+shape = SubResource("BoundaryShape")
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(120, 432)
+
+[node name="ShieldPickupSpawn" type="Marker2D" parent="."]
+position = Vector2(1167, 374)
+
+[node name="Platforms" type="Node2D" parent="."]
+z_index = -1
+
+[node name="OuterStep" parent="Platforms" instance=ExtResource("5")]
+position = Vector2(790, 369)
+span = 180
+
+[node name="ShieldAlcove" parent="Platforms" instance=ExtResource("5")]
+position = Vector2(1167, 408)
+span = 70
+accent = Color(0.52, 0.86, 0.80, 1)
+
+[node name="RelayWest" parent="Platforms" instance=ExtResource("5")]
+position = Vector2(1744, 386)
+span = 142
+accent = Color(0.93, 0.67, 0.40, 1)
+
+[node name="RelayEast" parent="Platforms" instance=ExtResource("5")]
+position = Vector2(2018, 373)
+span = 174
+accent = Color(0.93, 0.67, 0.40, 1)
+
+[node name="OverwatchWest" parent="Platforms" instance=ExtResource("5")]
+position = Vector2(2708, 378)
+span = 196
+accent = Color(0.90, 0.44, 0.46, 1)
+
+[node name="OverwatchCenter" parent="Platforms" instance=ExtResource("5")]
+position = Vector2(3156, 364)
+span = 192
+accent = Color(0.90, 0.44, 0.46, 1)
+
+[node name="OverwatchEast" parent="Platforms" instance=ExtResource("5")]
+position = Vector2(3520, 383)
+span = 192
+accent = Color(0.90, 0.44, 0.46, 1)
+
+[node name="Footbridge" parent="Platforms" instance=ExtResource("5")]
+position = Vector2(3860, 408)
+span = 264
+accent = Color(0.62, 0.74, 0.85, 1)
+
+[node name="BridgeSupportArt" type="Sprite2D" parent="Platforms/Footbridge"]
+texture_filter = 1
+position = Vector2(-135, 54)
+texture = ExtResource("bridge_support")
+centered = false
+
+[node name="NightWatchWest" parent="Platforms" instance=ExtResource("5")]
+position = Vector2(4095, 378)
+span = 196
+accent = Color(0.46, 0.77, 0.74, 1)
+
+[node name="NightWatchCenter" parent="Platforms" instance=ExtResource("5")]
+position = Vector2(4664, 365)
+span = 220
+accent = Color(0.46, 0.77, 0.74, 1)
+
+[node name="NightWatchEast" parent="Platforms" instance=ExtResource("5")]
+position = Vector2(5304, 379)
+span = 204
+accent = Color(0.46, 0.77, 0.74, 1)
+
+[node name="SightScreens" type="Node2D" parent="."]
+
+[node name="OverwatchScreen" parent="SightScreens" instance=ExtResource("6")]
+position = Vector2(3240, 460)
+span = 102
+height = 96
+accent = Color(0.90, 0.44, 0.46, 1)
+
+[node name="BridgeScreen" parent="SightScreens" instance=ExtResource("6")]
+position = Vector2(3885, 460)
+span = 132
+height = 91
+accent = Color(0.61, 0.74, 0.84, 1)
+
+[node name="NightWatchScreen" parent="SightScreens" instance=ExtResource("6")]
+position = Vector2(4828, 460)
+span = 120
+height = 110
+
+[node name="Encounters" type="Node2D" parent="."]
+
+[node name="OuterRoof" type="Node2D" parent="Encounters"]
+
+[node name="Enter" type="Marker2D" parent="Encounters/OuterRoof"]
+position = Vector2(344, 432)
+
+[node name="EntryGate" parent="Encounters/OuterRoof" instance=ExtResource("4")]
+position = Vector2(246, 460)
+z_index = -1
+starts_closed = false
+
+[node name="ExitGate" parent="Encounters/OuterRoof" instance=ExtResource("4")]
+position = Vector2(1104, 460)
+z_index = -1
+
+[node name="Ground" type="Node2D" parent="Encounters/OuterRoof"]
+
+[node name="Marker1" parent="Encounters/OuterRoof/Ground" instance=ExtResource("kit_spawn")]
+position = Vector2(710, 435)
+
+[node name="Marker2" parent="Encounters/OuterRoof/Ground" instance=ExtResource("kit_spawn")]
+position = Vector2(1010, 435)
+
+[node name="RelayWalk" type="Node2D" parent="Encounters"]
+
+[node name="Enter" type="Marker2D" parent="Encounters/RelayWalk"]
+position = Vector2(1338, 432)
+
+[node name="EntryGate" parent="Encounters/RelayWalk" instance=ExtResource("4")]
+position = Vector2(1236, 460)
+z_index = -1
+starts_closed = false
+
+[node name="ExitGate" parent="Encounters/RelayWalk" instance=ExtResource("4")]
+position = Vector2(2190, 460)
+z_index = -1
+
+[node name="Ground" type="Node2D" parent="Encounters/RelayWalk"]
+
+[node name="Marker1" parent="Encounters/RelayWalk/Ground" instance=ExtResource("kit_spawn")]
+position = Vector2(1718, 435)
+
+[node name="Marker2" parent="Encounters/RelayWalk/Ground" instance=ExtResource("kit_spawn")]
+position = Vector2(2074, 435)
+
+[node name="Air" type="Node2D" parent="Encounters/RelayWalk"]
+
+[node name="Marker1" parent="Encounters/RelayWalk/Air" node_paths=PackedStringArray("patrol_route") instance=ExtResource("kit_spawn")]
+position = Vector2(1992, 349)
+patrol_route = NodePath("../../PatrolRoutes/EastEave")
+
+[node name="Marker2" parent="Encounters/RelayWalk/Air" node_paths=PackedStringArray("patrol_route") instance=ExtResource("kit_spawn")]
+position = Vector2(1753, 362)
+patrol_route = NodePath("../../PatrolRoutes/WestEave")
+
+[node name="PatrolRoutes" type="Node2D" parent="Encounters/RelayWalk"]
+
+[node name="WestEave" type="Node2D" parent="Encounters/RelayWalk/PatrolRoutes"]
+
+[node name="Start" type="Marker2D" parent="Encounters/RelayWalk/PatrolRoutes/WestEave"]
+position = Vector2(1703, 362)
+
+[node name="End" type="Marker2D" parent="Encounters/RelayWalk/PatrolRoutes/WestEave"]
+position = Vector2(1785, 362)
+
+[node name="EastEave" type="Node2D" parent="Encounters/RelayWalk/PatrolRoutes"]
+
+[node name="Start" type="Marker2D" parent="Encounters/RelayWalk/PatrolRoutes/EastEave"]
+position = Vector2(1961, 349)
+
+[node name="End" type="Marker2D" parent="Encounters/RelayWalk/PatrolRoutes/EastEave"]
+position = Vector2(2075, 349)
+
+[node name="Overwatch" type="Node2D" parent="Encounters"]
+
+[node name="Enter" type="Marker2D" parent="Encounters/Overwatch"]
+position = Vector2(2424, 432)
+
+[node name="EntryGate" parent="Encounters/Overwatch" instance=ExtResource("4")]
+position = Vector2(2314, 460)
+z_index = -1
+starts_closed = false
+
+[node name="Ground" type="Node2D" parent="Encounters/Overwatch"]
+
+[node name="Marker1" parent="Encounters/Overwatch/Ground" instance=ExtResource("kit_spawn")]
+position = Vector2(2358, 435)
+
+[node name="Marker2" parent="Encounters/Overwatch/Ground" instance=ExtResource("kit_spawn")]
+position = Vector2(2704, 435)
+
+[node name="Marker3" parent="Encounters/Overwatch/Ground" instance=ExtResource("kit_spawn")]
+position = Vector2(2974, 435)
+
+[node name="Marker4" parent="Encounters/Overwatch/Ground" instance=ExtResource("kit_spawn")]
+position = Vector2(3350, 435)
+
+[node name="Marker5" parent="Encounters/Overwatch/Ground" instance=ExtResource("kit_spawn")]
+position = Vector2(3660, 435)
+
+[node name="Marker6" parent="Encounters/Overwatch/Ground" instance=ExtResource("kit_spawn")]
+position = Vector2(3750, 435)
+
+[node name="Air" type="Node2D" parent="Encounters/Overwatch"]
+
+[node name="Marker1" parent="Encounters/Overwatch/Air" node_paths=PackedStringArray("patrol_route") instance=ExtResource("kit_spawn")]
+position = Vector2(2704, 354)
+patrol_route = NodePath("../../Endless/West/Routes/HighWest")
+
+[node name="Marker2" parent="Encounters/Overwatch/Air" node_paths=PackedStringArray("patrol_route") instance=ExtResource("kit_spawn")]
+position = Vector2(3156, 340)
+patrol_route = NodePath("../../Endless/West/Routes/HighCenter")
+
+[node name="Marker3" parent="Encounters/Overwatch/Air" node_paths=PackedStringArray("patrol_route") instance=ExtResource("kit_spawn")]
+position = Vector2(3510, 359)
+patrol_route = NodePath("../../Endless/West/Routes/HighEast")
+
+[node name="Endless" type="Node2D" parent="Encounters/Overwatch"]
+
+[node name="West" type="Node2D" parent="Encounters/Overwatch/Endless"]
+
+[node name="Ground" type="Node2D" parent="Encounters/Overwatch/Endless/West"]
+
+[node name="SouthApproach" parent="Encounters/Overwatch/Endless/West/Ground" node_paths=PackedStringArray("patrol_route") instance=ExtResource("kit_spawn")]
+position = Vector2(2570, 435)
+patrol_route = NodePath("../../Routes/LowWest")
+
+[node name="ShrineApproach" parent="Encounters/Overwatch/Endless/West/Ground" node_paths=PackedStringArray("patrol_route") instance=ExtResource("kit_spawn")]
+position = Vector2(2840, 435)
+patrol_route = NodePath("../../Routes/LowWest")
+
+[node name="ShrineCourt" parent="Encounters/Overwatch/Endless/West/Ground" node_paths=PackedStringArray("patrol_route") instance=ExtResource("kit_spawn")]
+position = Vector2(3120, 435)
+patrol_route = NodePath("../../Routes/LowEast")
+
+[node name="WestOverlook" parent="Encounters/Overwatch/Endless/West/Ground" node_paths=PackedStringArray("patrol_route") instance=ExtResource("kit_spawn")]
+position = Vector2(3395, 435)
+patrol_route = NodePath("../../Routes/LowEast")
+
+[node name="BridgeEntry" parent="Encounters/Overwatch/Endless/West/Ground" node_paths=PackedStringArray("patrol_route") instance=ExtResource("kit_spawn")]
+position = Vector2(3735, 435)
+patrol_route = NodePath("../../Routes/LowEast")
+
+[node name="Air" type="Node2D" parent="Encounters/Overwatch/Endless/West"]
+
+[node name="WestEave" parent="Encounters/Overwatch/Endless/West/Air" node_paths=PackedStringArray("patrol_route") instance=ExtResource("kit_spawn")]
+position = Vector2(2695, 354)
+patrol_route = NodePath("../../Routes/HighWest")
+
+[node name="ShrineEave" parent="Encounters/Overwatch/Endless/West/Air" node_paths=PackedStringArray("patrol_route") instance=ExtResource("kit_spawn")]
+position = Vector2(3110, 340)
+patrol_route = NodePath("../../Routes/HighCenter")
+
+[node name="BridgeEave" parent="Encounters/Overwatch/Endless/West/Air" node_paths=PackedStringArray("patrol_route") instance=ExtResource("kit_spawn")]
+position = Vector2(3530, 359)
+patrol_route = NodePath("../../Routes/HighEast")
+
+[node name="Routes" type="Node2D" parent="Encounters/Overwatch/Endless/West"]
+
+[node name="LowWest" type="Node2D" parent="Encounters/Overwatch/Endless/West/Routes"]
+
+[node name="Start" type="Marker2D" parent="Encounters/Overwatch/Endless/West/Routes/LowWest"]
+position = Vector2(2440, 436)
+
+[node name="End" type="Marker2D" parent="Encounters/Overwatch/Endless/West/Routes/LowWest"]
+position = Vector2(3030, 436)
+
+[node name="LowEast" type="Node2D" parent="Encounters/Overwatch/Endless/West/Routes"]
+
+[node name="Start" type="Marker2D" parent="Encounters/Overwatch/Endless/West/Routes/LowEast"]
+position = Vector2(3080, 436)
+
+[node name="End" type="Marker2D" parent="Encounters/Overwatch/Endless/West/Routes/LowEast"]
+position = Vector2(3770, 436)
+
+[node name="HighWest" type="Node2D" parent="Encounters/Overwatch/Endless/West/Routes"]
+
+[node name="Start" type="Marker2D" parent="Encounters/Overwatch/Endless/West/Routes/HighWest"]
+position = Vector2(2641, 354)
+
+[node name="End" type="Marker2D" parent="Encounters/Overwatch/Endless/West/Routes/HighWest"]
+position = Vector2(2775, 354)
+
+[node name="HighCenter" type="Node2D" parent="Encounters/Overwatch/Endless/West/Routes"]
+
+[node name="Start" type="Marker2D" parent="Encounters/Overwatch/Endless/West/Routes/HighCenter"]
+position = Vector2(3090, 340)
+
+[node name="End" type="Marker2D" parent="Encounters/Overwatch/Endless/West/Routes/HighCenter"]
+position = Vector2(3222, 340)
+
+[node name="HighEast" type="Node2D" parent="Encounters/Overwatch/Endless/West/Routes"]
+
+[node name="Start" type="Marker2D" parent="Encounters/Overwatch/Endless/West/Routes/HighEast"]
+position = Vector2(3453, 359)
+
+[node name="End" type="Marker2D" parent="Encounters/Overwatch/Endless/West/Routes/HighEast"]
+position = Vector2(3587, 359)
+
+[node name="East" type="Node2D" parent="Encounters/Overwatch/Endless"]
+
+[node name="Ground" type="Node2D" parent="Encounters/Overwatch/Endless/East"]
+
+[node name="BridgeExit" parent="Encounters/Overwatch/Endless/East/Ground" node_paths=PackedStringArray("patrol_route") instance=ExtResource("kit_spawn")]
+position = Vector2(3998, 435)
+patrol_route = NodePath("../../Routes/LowWest")
+
+[node name="RelayApproach" parent="Encounters/Overwatch/Endless/East/Ground" node_paths=PackedStringArray("patrol_route") instance=ExtResource("kit_spawn")]
+position = Vector2(4280, 435)
+patrol_route = NodePath("../../Routes/LowWest")
+
+[node name="RelayCourt" parent="Encounters/Overwatch/Endless/East/Ground" node_paths=PackedStringArray("patrol_route") instance=ExtResource("kit_spawn")]
+position = Vector2(4650, 435)
+patrol_route = NodePath("../../Routes/LowEast")
+
+[node name="NightCourt" parent="Encounters/Overwatch/Endless/East/Ground" node_paths=PackedStringArray("patrol_route") instance=ExtResource("kit_spawn")]
+position = Vector2(4970, 435)
+patrol_route = NodePath("../../Routes/LowEast")
+
+[node name="FarRoof" parent="Encounters/Overwatch/Endless/East/Ground" node_paths=PackedStringArray("patrol_route") instance=ExtResource("kit_spawn")]
+position = Vector2(5370, 435)
+patrol_route = NodePath("../../Routes/LowEast")
+
+[node name="Air" type="Node2D" parent="Encounters/Overwatch/Endless/East"]
+
+[node name="BridgeLookout" parent="Encounters/Overwatch/Endless/East/Air" node_paths=PackedStringArray("patrol_route") instance=ExtResource("kit_spawn")]
+position = Vector2(4092, 354)
+patrol_route = NodePath("../../Routes/HighWest")
+
+[node name="RelayLookout" parent="Encounters/Overwatch/Endless/East/Air" node_paths=PackedStringArray("patrol_route") instance=ExtResource("kit_spawn")]
+position = Vector2(4617, 341)
+patrol_route = NodePath("../../Routes/HighCenter")
+
+[node name="FarLookout" parent="Encounters/Overwatch/Endless/East/Air" node_paths=PackedStringArray("patrol_route") instance=ExtResource("kit_spawn")]
+position = Vector2(5340, 355)
+patrol_route = NodePath("../../Routes/HighEast")
+
+[node name="Routes" type="Node2D" parent="Encounters/Overwatch/Endless/East"]
+
+[node name="LowWest" type="Node2D" parent="Encounters/Overwatch/Endless/East/Routes"]
+
+[node name="Start" type="Marker2D" parent="Encounters/Overwatch/Endless/East/Routes/LowWest"]
+position = Vector2(3965, 436)
+
+[node name="End" type="Marker2D" parent="Encounters/Overwatch/Endless/East/Routes/LowWest"]
+position = Vector2(4440, 436)
+
+[node name="LowEast" type="Node2D" parent="Encounters/Overwatch/Endless/East/Routes"]
+
+[node name="Start" type="Marker2D" parent="Encounters/Overwatch/Endless/East/Routes/LowEast"]
+position = Vector2(4450, 436)
+
+[node name="End" type="Marker2D" parent="Encounters/Overwatch/Endless/East/Routes/LowEast"]
+position = Vector2(5500, 436)
+
+[node name="HighWest" type="Node2D" parent="Encounters/Overwatch/Endless/East/Routes"]
+
+[node name="Start" type="Marker2D" parent="Encounters/Overwatch/Endless/East/Routes/HighWest"]
+position = Vector2(4027, 354)
+
+[node name="End" type="Marker2D" parent="Encounters/Overwatch/Endless/East/Routes/HighWest"]
+position = Vector2(4163, 354)
+
+[node name="HighCenter" type="Node2D" parent="Encounters/Overwatch/Endless/East/Routes"]
+
+[node name="Start" type="Marker2D" parent="Encounters/Overwatch/Endless/East/Routes/HighCenter"]
+position = Vector2(4584, 341)
+
+[node name="End" type="Marker2D" parent="Encounters/Overwatch/Endless/East/Routes/HighCenter"]
+position = Vector2(4744, 341)
+
+[node name="HighEast" type="Node2D" parent="Encounters/Overwatch/Endless/East/Routes"]
+
+[node name="Start" type="Marker2D" parent="Encounters/Overwatch/Endless/East/Routes/HighEast"]
+position = Vector2(5232, 355)
+
+[node name="End" type="Marker2D" parent="Encounters/Overwatch/Endless/East/Routes/HighEast"]
+position = Vector2(5376, 355)
+
+[node name="WaveManager" type="Node" parent="."]
+script = ExtResource("2")
